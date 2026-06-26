@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #111113;
+  --color-navy-soft: #18181b;
+  --color-navy-line: #27272a;
+  --color-ink: #09090b;
+  --color-cloud: #fafaf7;
+  --color-brand-yellow: #f2e63d;
+  --color-brand-lime: #c4d82e;
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+:root {
+  --background: #111113;
+  --foreground: #f5f5f4;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+.brand-gradient {
+  background-image: linear-gradient(
+    100deg,
+    var(--color-brand-yellow) 0%,
+    var(--color-brand-lime) 100%
+  );
+}
+
+.scroll-area {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-navy-line) transparent;
+}
+
+.scroll-area::-webkit-scrollbar {
+  width: 8px;
+}
+
+.scroll-area::-webkit-scrollbar-thumb {
+  background-color: var(--color-navy-line);
+  border-radius: 9999px;
+}
+
+.scroll-area::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.brand-text-gradient {
+  background-image: linear-gradient(
+    100deg,
+    var(--color-brand-yellow) 0%,
+    var(--color-brand-lime) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes splash-logo-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.8) translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes splash-glow {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes splash-shimmer {
+  0% {
+    transform: translateX(-130%) skewX(-12deg);
+  }
+  100% {
+    transform: translateX(230%) skewX(-12deg);
+  }
+}
+
+@keyframes splash-tag-in {
+  0% {
+    opacity: 0;
+    letter-spacing: 0.5em;
+  }
+  100% {
+    opacity: 0.65;
+    letter-spacing: 0.32em;
+  }
+}
+
+.splash-overlay {
+  animation: none;
+}
+
+.splash-logo {
+  animation: splash-logo-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.splash-glow {
+  animation: splash-glow 2s ease-in-out infinite;
+}
+
+.splash-shimmer {
+  animation: splash-shimmer 1.6s ease-in-out 0.5s both;
+}
+
+.splash-tag {
+  animation: splash-tag-in 0.8s ease-out 0.6s both;
+}
+
+@keyframes splash-cta-in {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.splash-cta {
+  animation: splash-cta-in 0.6s ease-out 0.85s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash-logo,
+  .splash-glow,
+  .splash-shimmer,
+  .splash-tag,
+  .splash-cta {
+    animation: none;
+  }
+}

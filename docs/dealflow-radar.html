@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<title>Latin Leap · Dealflow Radar</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+  :root {
+    --black: #000000;
+    --surface: #0d0d0d;
+    --border: #1c1c1c;
+    --lime: #c4d82e;
+    --yellow: #f2e63d;
+    --white: #eeeee6;
+    --muted: #6e6e66;
+    --faint: #1e1e1e;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', -apple-system, Arial, sans-serif;
+    font-size: 11.5pt;
+    line-height: 1.75;
+  }
+
+  @page { size: A4; margin: 22mm 20mm; background: #000; }
+
+  .page { max-width: 680px; margin: 0 auto; padding: 56px 0; }
+
+  /* ── COVER ── */
+  .cover {
+    min-height: 96vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-bottom: 40px;
+    page-break-after: always;
+  }
+
+  .eyebrow {
+    font-size: 8.5pt;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 52px;
+  }
+
+  .cover-accent { width: 36px; height: 2px; background: var(--lime); margin-bottom: 24px; }
+
+  .cover-h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 56pt;
+    font-weight: 400;
+    line-height: 1.0;
+    letter-spacing: -0.01em;
+    color: var(--white);
+  }
+
+  .cover-h1 em {
+    font-style: italic;
+    color: var(--lime);
+    display: block;
+  }
+
+  .cover-lead {
+    margin-top: 28px;
+    font-size: 13pt;
+    font-weight: 300;
+    color: var(--muted);
+    max-width: 420px;
+    line-height: 1.65;
+  }
+
+  .cover-footer {
+    border-top: 1px solid var(--faint);
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .cover-footer-meta {
+    font-size: 8.5pt;
+    color: var(--muted);
+    line-height: 1.9;
+  }
+
+  .tag {
+    font-size: 8pt;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--black);
+    background: var(--lime);
+    padding: 5px 14px;
+    border-radius: 2px;
+  }
+
+  /* ── SECTIONS ── */
+  .section { margin-bottom: 56px; }
+
+  .label {
+    font-size: 8pt;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--lime);
+    margin-bottom: 10px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 22pt;
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 22px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--faint);
+  }
+
+  p { margin-bottom: 14px; color: #c4c4bc; font-weight: 300; }
+  p:last-child { margin-bottom: 0; }
+  strong { color: var(--white); font-weight: 600; }
+
+  /* ── CALLOUT ── */
+  .callout {
+    border-left: 2px solid var(--lime);
+    padding: 14px 20px;
+    margin: 24px 0;
+    background: rgba(196,216,46,0.04);
+    page-break-inside: avoid;
+  }
+  .callout p {
+    color: #b8b8b0;
+    font-size: 11.5pt;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    margin: 0;
+  }
+
+  /* ── STEPS ── */
+  .steps { margin-top: 22px; }
+
+  .step {
+    display: flex;
+    gap: 18px;
+    margin-bottom: 18px;
+    page-break-inside: avoid;
+  }
+
+  .step-num {
+    font-size: 8.5pt;
+    font-weight: 700;
+    color: var(--lime);
+    background: rgba(196,216,46,0.07);
+    border: 1px solid rgba(196,216,46,0.18);
+    border-radius: 2px;
+    width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 4px;
+  }
+
+  .step-title { font-weight: 600; color: var(--white); font-size: 11.5pt; margin-bottom: 3px; }
+  .step-desc { font-size: 10.5pt; color: #888880; line-height: 1.55; margin: 0; font-weight: 300; }
+
+  /* ── STATS ── */
+  .stat-row { display: flex; gap: 14px; margin: 26px 0; }
+
+  .stat {
+    flex: 1;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 18px;
+    text-align: center;
+    page-break-inside: avoid;
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 28pt;
+    font-weight: 400;
+    color: var(--lime);
+    line-height: 1;
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .stat-label {
+    font-size: 8.5pt;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  /* ── DIMENSION CARDS ── */
+  .dim-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  .dim {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 18px;
+    page-break-inside: avoid;
+  }
+
+  .dim-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 8px;
+  }
+
+  .dim-name {
+    font-size: 8.5pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--white);
+  }
+
+  .dim-pts {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 20pt;
+    font-weight: 400;
+    line-height: 1;
+    color: var(--lime);
+  }
+
+  .dim-pts span { font-size: 9pt; color: var(--muted); font-family: 'DM Sans', sans-serif; }
+
+  .dim-bar { height: 2px; background: var(--faint); margin-bottom: 11px; border-radius: 1px; }
+  .dim-fill { height: 100%; background: linear-gradient(90deg, var(--yellow), var(--lime)); border-radius: 1px; }
+
+  .dim-body { font-size: 10pt; color: #888880; line-height: 1.6; font-weight: 300; }
+
+  /* ── REFERENCES ── */
+  .ref-block {
+    border-top: 1px solid var(--faint);
+    padding-top: 18px;
+    margin-top: 28px;
+  }
+
+  .ref-label {
+    font-size: 8pt;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  .ref {
+    font-size: 9.5pt;
+    color: var(--muted);
+    line-height: 1.65;
+    margin-bottom: 9px;
+    padding-left: 14px;
+    text-indent: -14px;
+    font-weight: 300;
+  }
+
+  .ref strong { color: #999990; font-weight: 600; }
+
+  @media print {
+    .cover { page-break-after: always; }
+    body { background: #000 !important; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- PORTADA -->
+  <div class="cover">
+    <div>
+      <p class="eyebrow">Latin Leap · VC Studio</p>
+      <div class="cover-accent"></div>
+      <h1 class="cover-h1">Dealflow<em>Radar</em></h1>
+      <p class="cover-lead">
+        Una herramienta que busca, filtra y evalúa startups para el fondo
+        todos los días, de forma automática.
+      </p>
+    </div>
+    <div class="cover-footer">
+      <div class="cover-footer-meta">
+        Sara Nicolle Ibañez Rios<br>
+        Proceso de selección AI Intern · 2026
+      </div>
+      <div class="tag">Funcional y desplegada</div>
+    </div>
+  </div>
+
+  <!-- 1. QUÉ ES -->
+  <div class="section">
+    <p class="label">01 — Qué es</p>
+    <h2 class="section-title">Una herramienta que trabaja aunque el equipo no esté mirando</h2>
+    <p>
+      El Dealflow Radar es un sistema automatizado que <strong>busca startups relevantes
+      para Latin Leap todos los días sin que nadie tenga que activarlo</strong>. Revisa
+      fuentes públicas, descarta lo que no aplica para la tesis del fondo, evalúa lo que
+      sí aplica, y publica los resultados en un dashboard actualizado.
+    </p>
+
+    <div class="callout">
+      <p>
+        El equipo llega por la mañana y tiene una lista fresca de oportunidades ordenadas
+        por qué tan bien encajan con la tesis. No hay nada que correr ni configurar.
+      </p>
+    </div>
+
+    <p>
+      El objetivo no es reemplazar el criterio del equipo al analizar una startup.
+      Es resolver el paso anterior: <strong>encontrar las que merecen ser analizadas</strong>,
+      todos los días, de forma sistemática.
+    </p>
+  </div>
+
+  <!-- 2. NÚMEROS -->
+  <div class="section">
+    <p class="label">02 — Impacto</p>
+    <h2 class="section-title">Qué produce cada ejecución</h2>
+
+    <div class="stat-row">
+      <div class="stat">
+        <span class="stat-num">~100</span>
+        <span class="stat-label">startups revisadas por día</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">~40</span>
+        <span class="stat-label">deals que cumplen la tesis</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">0</span>
+        <span class="stat-label">pasos manuales requeridos</span>
+      </div>
+    </div>
+
+    <p>
+      Antes de evaluar cualquier startup, el sistema descarta automáticamente todo lo que
+      claramente no aplica para el fondo. Lo que llega al dashboard ya pasó ese filtro.
+    </p>
+  </div>
+
+  <!-- 3. CÓMO FUNCIONA -->
+  <div class="section">
+    <p class="label">03 — Cómo funciona</p>
+    <h2 class="section-title">Simple por fuera, robusto por dentro</h2>
+    <p>El proceso completo corre en la nube, de principio a fin, sin intervención:</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div>
+          <p class="step-title">Busca</p>
+          <p class="step-desc">
+            Consulta fuentes públicas de startups. Hoy usa Y Combinator, una de las
+            aceleradoras más reconocidas del mundo, que publica todos sus datos en abierto
+            y tiene una cantidad importante de fundadores latinoamericanos.
+          </p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div>
+          <p class="step-title">Filtra</p>
+          <p class="step-desc">
+            Descarta automáticamente todo lo que no encaja con la tesis: startups fuera de
+            LATAM hispanohablante, etapas avanzadas como Series A o posterior, y Brasil.
+            Latin Leap invierte específicamente en LATAM hispanohablante — esa es la
+            definición del fondo, y el sistema la respeta.
+          </p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div>
+          <p class="step-title">Evalúa con inteligencia artificial</p>
+          <p class="step-desc">
+            Usa Gemini, la IA de Google (gratuita), para revisar cada startup contra los
+            criterios del fondo. Asigna un puntaje de 0 a 100 con notas que explican
+            por qué y señales de alerta si las hay.
+          </p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div>
+          <p class="step-title">Publica</p>
+          <p class="step-desc">
+            Actualiza el dashboard automáticamente. Los resultados aparecen ordenados de
+            mayor a menor puntaje, con filtros por país, sector y etapa.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. CRITERIOS -->
+  <div class="section">
+    <p class="label">04 — Los criterios de evaluación</p>
+    <h2 class="section-title">Cómo se decide qué startups valen la atención del fondo</h2>
+    <p>
+      Cada startup recibe una puntuación de <strong>0 a 100</strong> según seis criterios.
+      Las que llegan a <strong>70 o más se marcan como "thesis match"</strong> — las que
+      el equipo debería revisar. Los pesos de cada criterio están respaldados por
+      investigación académica sobre qué predice el éxito en inversiones early-stage.
+    </p>
+
+    <div class="dim-grid">
+
+      <div class="dim">
+        <div class="dim-top">
+          <span class="dim-name">Equipo</span>
+          <div><span class="dim-pts">35<span> / 100</span></span></div>
+        </div>
+        <div class="dim-bar"><div class="dim-fill" style="width:100%"></div></div>
+        <p class="dim-body">
+          El factor más importante, especialmente cuando la startup es muy nueva y el
+          producto todavía puede cambiar. Premia co-fundadores, experiencia previa en
+          empresas reconocidas de LATAM o globales, y señales de que el equipo
+          está ejecutando rápido.
+        </p>
+      </div>
+
+      <div class="dim">
+        <div class="dim-top">
+          <span class="dim-name">Mercado</span>
+          <div><span class="dim-pts">25<span> / 100</span></span></div>
+        </div>
+        <div class="dim-bar"><div class="dim-fill" style="width:71%"></div></div>
+        <p class="dim-body">
+          ¿El problema que resuelven es suficientemente grande? Para que una inversión
+          de venture capital tenga sentido, el mercado al que apunta la startup tiene
+          que tener potencial de escala real en LATAM. Nichos pequeños no generan
+          el retorno que busca un fondo.
+        </p>
+      </div>
+
+      <div class="dim">
+        <div class="dim-top">
+          <span class="dim-name">Ventaja real</span>
+          <div><span class="dim-pts">20<span> / 100</span></span></div>
+        </div>
+        <div class="dim-bar"><div class="dim-fill" style="width:57%"></div></div>
+        <p class="dim-body">
+          ¿Tienen algo que un competidor no puede copiar fácilmente en semanas?
+          Latin Leap invierte en tecnología, así que se busca que el AI o los datos
+          que usan sean propios — no simplemente conectarse a una herramienta de IA
+          que cualquiera puede usar igual.
+        </p>
+      </div>
+
+      <div class="dim">
+        <div class="dim-top">
+          <span class="dim-name">Tracción</span>
+          <div><span class="dim-pts">10<span> / 100</span></span></div>
+        </div>
+        <div class="dim-bar"><div class="dim-fill" style="width:29%"></div></div>
+        <p class="dim-body">
+          Tracción significa que ya hay clientes, usuarios o personas interesadas —
+          que el mercado está respondiendo. Este criterio tiene poco peso porque en
+          una startup muy temprana casi nunca existe todavía. Se usa para desempatar
+          cuando dos startups son similares en todo lo demás.
+        </p>
+      </div>
+
+      <div class="dim">
+        <div class="dim-top">
+          <span class="dim-name">Por qué ahora</span>
+          <div><span class="dim-pts">5<span> / 100</span></span></div>
+        </div>
+        <div class="dim-bar"><div class="dim-fill" style="width:14%"></div></div>
+        <p class="dim-body">
+          ¿Hay algo que hace que este sea el momento preciso para que esta startup exista?
+          Un cambio en regulación, tecnología que acaba de estar disponible, o un
+          comportamiento nuevo en los usuarios. Peso bajo porque es difícil de evaluar
+          solo con la descripción pública de la empresa.
+        </p>
+      </div>
+
+      <div class="dim">
+        <div class="dim-top">
+          <span class="dim-name">Facilidad de contacto</span>
+          <div><span class="dim-pts">5<span> / 100</span></span></div>
+        </div>
+        <div class="dim-bar"><div class="dim-fill" style="width:14%"></div></div>
+        <p class="dim-body">
+          ¿Hay una forma concreta de que el equipo llegue a los fundadores? Una
+          presentación a través de alguien en común tiene mucho más impacto que
+          contactar a desconocidos. Startups de YC tienen esa ventaja por la
+          red que comparten.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="ref-block">
+      <p class="ref-label">Por qué estos pesos y no otros</p>
+      <p class="ref">
+        <strong>Gompers, Gornall, Kaplan &amp; Strebulaev (2020)</strong> — encuesta a 885 inversores de VC:
+        el equipo es el criterio dominante, por encima del producto o la tecnología.
+      </p>
+      <p class="ref">
+        <strong>Bernstein, Korteweg &amp; Laws (2017)</strong> — experimento controlado en AngelList:
+        los inversores responden al equipo fundador por encima de cualquier otra variable.
+      </p>
+      <p class="ref">
+        <strong>Kaplan, Sensoy &amp; Strömberg (2009)</strong> — el mercado al que apunta una startup
+        se mantiene estable en el 80% de los casos hasta IPO, aunque el equipo cambie.
+        Por eso mercado vale 25 puntos.
+      </p>
+    </div>
+  </div>
+
+  <!-- 5. EL DASHBOARD -->
+  <div class="section">
+    <p class="label">05 — El dashboard</p>
+    <h2 class="section-title">Qué puede hacer el equipo con la herramienta</h2>
+    <p>
+      Vive en una URL pública, sin instalación, accesible desde cualquier dispositivo.
+      El contenido se actualiza solo cada mañana.
+    </p>
+    <p>
+      <strong>Filtrar.</strong> Por país, sector, etapa o puntaje mínimo. Si se quiere ver
+      solo fintechs de México con score mayor a 75, dos clics.
+    </p>
+    <p>
+      <strong>Ver el detalle de cualquier deal.</strong> Cada startup tiene su ficha con
+      el puntaje por criterio, las señales positivas detectadas y las alertas.
+      No hace falta abrir ninguna otra pestaña.
+    </p>
+    <p>
+      <strong>Comparar startups.</strong> Se pueden seleccionar hasta cuatro y verlas
+      lado a lado por cada criterio. Útil para priorizar cuando hay varias opciones similares.
+    </p>
+    <p>
+      <strong>Analizar cualquier empresa on-demand.</strong> Hay un botón para escribir el
+      nombre de cualquier startup — llegue por el canal que sea. La IA la investiga en
+      internet y devuelve un análisis completo contra la misma tesis, con fuentes.
+      En segundos.
+    </p>
+    <p>
+      <strong>Idiomas.</strong> El dashboard está disponible en español, inglés y alemán.
+    </p>
+  </div>
+
+  <!-- 6. LIMITACIONES -->
+  <div class="section">
+    <p class="label">06 — Lo que hay que tener en cuenta</p>
+    <h2 class="section-title">Limitaciones honestas</h2>
+    <p>
+      <strong>Los datos públicos de YC son incompletos por naturaleza.</strong> Las
+      descripciones de las startups son cortas. Una empresa con buena descripción
+      puede recibir un score alto que la lleve arriba de la lista, y una empresa
+      igual de interesante pero con descripción pobre puede quedar más abajo. El sistema
+      lo señala cuando pasa.
+    </p>
+    <p>
+      <strong>Un puntaje alto es una señal, no una garantía.</strong> Un score de 85
+      dice que vale la pena agendar una call. El juicio final sobre si invertir
+      siempre es del equipo.
+    </p>
+    <p>
+      <strong>YC no cubre todo LATAM.</strong> Es la mejor fuente pública disponible
+      hoy, pero muchas startups excelentes de la región nunca han pasado por ahí.
+      La arquitectura de la herramienta está diseñada para que agregar otras fuentes
+      sea sencillo cuando se identifiquen opciones con datos estructurados disponibles.
+    </p>
+  </div>
+
+</div>
+</body>
+</html>
