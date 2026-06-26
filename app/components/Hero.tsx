@@ -34,7 +34,13 @@ export function Hero({ run, generatedAt }: { run: RunReport; generatedAt: string
   return (
     <header className="bg-navy">
       <div className="mx-auto max-w-7xl px-6 pt-8 pb-10">
-        <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="min-w-0">
+            <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+              Dealflow <span className="brand-text-gradient">Radar</span>
+            </h1>
+            <p className="mt-1 text-sm text-white/45">{t("hero_sub")}</p>
+          </div>
           <div className="flex flex-col items-end gap-2">
             <LanguageSwitcher />
             <span className="max-w-[200px] truncate rounded-full border border-navy-line px-3 py-1 text-xs font-medium text-white/50 sm:max-w-none">
@@ -43,13 +49,7 @@ export function Hero({ run, generatedAt }: { run: RunReport; generatedAt: string
           </div>
         </div>
 
-        <div className="mt-6 flex flex-wrap items-end justify-between gap-3 sm:mt-8 sm:gap-4">
-          <div className="min-w-0">
-            <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              Dealflow <span className="brand-text-gradient">Radar</span>
-            </h1>
-            <p className="mt-2 text-sm text-white/45">{t("hero_sub")}</p>
-          </div>
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 sm:mt-8 sm:gap-4">
           <button
             onClick={() => setAnalyzeOpen(true)}
             className="brand-gradient shrink-0 rounded-lg px-4 py-2.5 text-sm font-semibold text-navy transition hover:scale-[1.03]"
